@@ -78,7 +78,7 @@ Adding `?demo` to the URL loads the demo automatically.
 | Relationship | How it is decided |
 | --- | --- |
 | Exact duplicate (ghost) | Files are first grouped by size. Only non-empty files that share a size with another file are hashed with SHA-256. Same size and same hash means duplicate. The copy suggested to keep is the one without a copy mark in its name, then the one modified earliest, then the one in the shallowest folder. |
-| Possible version (red thread) | Version marks are stripped from the file name to get its "stem", for example `v2`, `final`, `最终版`, `真的最终版`, `(1)`, `副本`, `copy`, `_2024-03-01`, `1.2.3`, `_2`. Within one extension family (docx/doc, jpg/jpeg, ...), files whose stems are equal or spelled similarly (similarity ≥ 80%) are scored as `0.55 × name + 0.25 × size closeness + 0.2 × time closeness`. A pair is linked only if the score is ≥ 0.62. A chain whose names are only similar is marked 疑似 (possible) and drawn dashed. |
+| Possible version (red thread) | Version marks are stripped from the file name to get its "stem", for example `v2`, `final`, `最终版`, `真的最终版`, `(1)`, `副本`, `copy`, `_2024-03-01`, `1.2.3`, `_2`. Within one extension family (docx/doc, jpg/jpeg, ...), files whose stems are equal or spelled similarly (similarity ≥ 80%) are scored as `0.55 × name + 0.25 × size closeness + 0.2 × time closeness`. A pair is linked only if the score is ≥ 0.62. A chain with any link between only similar names is marked 疑似 (possible), and each such link is drawn dashed. |
 | Never linked | Numbered series such as `IMG_2041` and `IMG_2042`, chapters such as `第2章` or `chapter 2`, and generic names such as `截图`, `README`, or `index`. |
 
 Ignored system files and folders include `.DS_Store`, `Thumbs.db`, `desktop.ini`,

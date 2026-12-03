@@ -217,7 +217,7 @@ score = 0.55 × nameScore + 0.25 × sizeScore + 0.2 × timeScore
 
 - 成员按修改时间排序，时间相同时按路径排序；
 - 每两个相邻成员之间生成一条**边**，带有各自的 `scorePair` 结果（`score`、`nameScore`、`sizeScore`、`timeScore`）；
-- `nameScore < 1` 的边是**模糊**边；只要有一条模糊边，整个组就是模糊的（显示为「疑似」，画成虚线）；
+- `nameScore < 1` 的边是**模糊**边，每条模糊边在线索墙和时间线上都画成虚线；只要有一条模糊边，整个组就是模糊的（在案件列表、线索墙分区和报告里标为「疑似」），组里名称完全相同的边仍画成实线；
 - 最后一个成员是**最新**版本（`latestId`），建议保留；
 - 标题取成员中出现次数最多的 `base + '.' + ext`；
 - `start`、`end` 是第一个和最后一个成员的修改时间。
@@ -246,8 +246,9 @@ score = 0.55 × nameScore + 0.25 × sizeScore + 0.2 × timeScore
 
 **文本解码**（`scanner.readText`）：
 
-- 只对已知文本扩展名（`GF.util.TEXT_EXT`）或不属于任何已知类别的扩展名尝试解码。Word、PDF、表格、
-  演示文稿、音频、视频、压缩包和图片（SVG 除外，它是文本）这些已知的二进制类型不解码。
+- 只对已知文本扩展名（`GF.util.TEXT_EXT`）或不属于任何已知类别的扩展名尝试解码。其他已知类型不解码：
+  二进制文档（doc、docx、pages、wps、odt）、PDF、二进制表格（xls、xlsx、numbers、et、ods）、演示文稿、音频、视频、压缩包和图片。
+  SVG、CSV、TSV 和 RTF 在 `TEXT_EXT` 里，所以会解码。
 - 超过 **5 MB**（`TEXT_LIMIT = 5 * 1024 * 1024`）的文件不解码。
 - 前 8192 个字节里出现 NUL 字节即视为二进制。
 - 先按严格 UTF-8 解码（去掉开头的 BOM），失败后按严格 GB18030 解码；都失败则视为无法预览。

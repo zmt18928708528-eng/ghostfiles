@@ -266,8 +266,10 @@ For each connected component with at least 2 files:
 - members are sorted by modification time, then by path,
 - an **edge** is created between each pair of consecutive members, with its own
   `scorePair` result (`score`, `nameScore`, `sizeScore`, `timeScore`),
-- an edge is **fuzzy** when its `nameScore < 1`; the group is fuzzy (shown as
-  疑似 and drawn dashed) if any edge is fuzzy,
+- an edge is **fuzzy** when its `nameScore < 1`, and each fuzzy edge is drawn
+  as a dashed thread on the board and the timeline; the group is fuzzy (labelled
+  疑似 in the case list, board zone, and reports) if any edge is fuzzy, while its
+  exact-name edges stay solid,
 - the last member is the **latest** version (`latestId`), suggested to keep,
 - the title is the most common `base + '.' + ext` among the members,
 - `start` and `end` are the first and last modification times.
@@ -304,9 +306,10 @@ had the same size, so the file cannot be a duplicate.
 **Text decoding** (`scanner.readText`):
 
 - Only attempted for known text extensions (`GF.util.TEXT_EXT`) or extensions that
-  match no known category. Known binary types such as Word, PDF, spreadsheets,
-  slides, audio, video, archives, and images (except SVG, which is text) are not
-  decoded.
+  match no known category. Other known types are not decoded: binary documents
+  (doc, docx, pages, wps, odt), PDF, binary spreadsheets (xls, xlsx, numbers, et,
+  ods), slides, audio, video, archives, and images. SVG, CSV, TSV, and RTF are in
+  `TEXT_EXT`, so they are decoded.
 - Files over **5 MB** (`TEXT_LIMIT = 5 * 1024 * 1024`) are not decoded.
 - A NUL byte in the first 8192 bytes marks the file as binary.
 - Decoding tries strict UTF-8 (a leading BOM is removed), then strict GB18030. If
