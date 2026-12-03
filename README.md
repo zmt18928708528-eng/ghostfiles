@@ -1,5 +1,26 @@
 # 👻 Ghost Files｜幽灵文件侦探
 
+## English quick start
+
+Ghost Files turns a messy folder into a haunted detective board. Ghosts identify
+exact duplicates using SHA-256, red threads connect likely file versions, and a
+timeline reveals their history. Inspect text changes or image previews, then
+export an HTML, Markdown, or JSON report. Version links are heuristic suggestions,
+not proof that two files share a history.
+
+- [Open the app](https://zmt18928708528-eng.github.io/ghostfiles/)
+- [Load the built-in demo](https://zmt18928708528-eng.github.io/ghostfiles/?demo)
+- Click **🎃 看演示案例** to load sample files, **🕰️ 时间线** for the timeline,
+  or **📝 导出报告** to export a report. The current interface is in Chinese.
+- No account, server, runtime AI service, or external API is required. File analysis
+  runs in your browser. Selected files are never uploaded, modified, or deleted.
+- To run locally, clone the repository, run `python3 -m http.server 8000`, and open
+  `http://localhost:8000/?demo`. There is no dependency installation or build step.
+- Tests: `./tests/run.sh` on macOS (uses the system JavaScriptCore runtime).
+- License: [MIT](LICENSE).
+
+## 中文介绍
+
 把一个乱糟糟的文件夹拖进浏览器，几秒钟后它会变成一面**线索墙**：
 
 - **幽灵** 👻：内容完全相同的重复文件（SHA-256 一致），飘在原件上方。
