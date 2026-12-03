@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ghost Files｜幽灵文件侦探</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👻</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-ghost">👻</span>
+      <div>
+        <h1>Ghost Files</h1>
+        <small>幽灵文件侦探</small>
+      </div>
+    </div>
+    <div id="folder-name" class="folder-name"></div>
+    <nav class="tabs" role="tablist" hidden>
+      <button class="tab active" data-view="wall">🧷 线索墙</button>
+      <button class="tab" data-view="timeline">🕰️ 时间线</button>
+    </nav>
+    <div class="actions">
+      <button id="btn-new" class="btn ghost-btn" hidden>↺ 换个文件夹</button>
+      <div class="export">
+        <button id="btn-export" class="btn primary" disabled>📝 导出报告 ▾</button>
+        <div id="export-menu" class="menu" hidden>
+          <button data-fmt="html">HTML 报告（含线索墙快照）</button>
+          <button data-fmt="md">Markdown</button>
+          <button data-fmt="json">JSON 数据</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 首页：拖放区 -->
+  <main id="landing" class="landing">
+    <div class="drop-card">
+      <div class="hero-ghosts" aria-hidden="true">
+        <span class="hg g1">👻</span><span class="hg g2">📄</span><span class="hg g3">👻</span>
+      </div>
+      <h2>把一个乱糟糟的文件夹拖进来</h2>
+      <p class="lead">几秒钟后，它会变成一面线索墙：<br>
+        <b class="c-ghost">幽灵</b> 是一模一样的重复文件，<b class="c-red">红线</b> 串起同一份文件的不同版本。</p>
+      <div class="cta">
+        <button id="btn-pick" class="btn primary big">📂 选择文件夹</button>
+        <button id="btn-demo" class="btn big">🎃 看演示案例</button>
+      </div>
+      <ul class="how">
+        <li><b>🔎 指纹</b>用 SHA-256 揪出内容完全相同的文件</li>
+        <li><b>🧵 版本</b>按文件名、大小、修改时间串起“v1 / 最终版 / 真的最终版”</li>
+        <li><b>🔍 对质</b>点击连线逐行查看差异</li>
+        <li><b>📝 结案</b>导出 HTML / Markdown / JSON 整理报告</li>
+      </ul>
+      <p class="privacy">🔒 所有分析都在你的浏览器里完成，文件不会上传，也不会被修改或删除。</p>
+    </div>
+  </main>
+
+  <!-- 分析结果 -->
+  <div id="app" class="app" hidden>
+    <aside class="sidebar">
+      <div id="stats" class="stats"></div>
+      <h3>案件卷宗</h3>
+      <ul id="case-list" class="case-list"></ul>
+      <label class="toggle">
+        <input type="checkbox" id="toggle-singles">
+        在墙上显示无关文件（<span id="singles-count">0</span>）
+      </label>
+      <div class="legend">
+        <div><i class="lg-yarn"></i>同一文件的不同版本</div>
+        <div><i class="lg-yarn fuzzy"></i>疑似版本（名称相近）</div>
+        <div><i class="lg-thread"></i>👻 幽灵：完全相同的副本</div>
+        <div class="tip">拖动卡片 · 拖动空白处平移 · 双指/⌘+滚轮缩放 · 双击空白处复位</div>
+      </div>
+      <div class="side-actions">
+        <button id="btn-pick-2" class="btn small">📂 打开文件夹</button>
+        <button id="btn-demo-2" class="btn small">🎃 演示</button>
+      </div>
+    </aside>
+
+    <section class="stage">
+      <div id="view-wall" class="view-wall">
+        <svg id="wall-svg" class="wall-svg"></svg>
+        <div class="zoom">
+          <button id="zoom-in" title="放大">＋</button>
+          <button id="zoom-out" title="缩小">－</button>
+          <button id="zoom-fit" title="显示全部">⤢</button>
+        </div>
+      </div>
+      <div id="view-timeline" class="view-timeline" hidden>
+        <div id="timeline" class="timeline"></div>
+      </div>
+    </section>
+
+    <aside id="panel" class="panel" aria-live="polite">
+      <button class="panel-close" title="关闭（Esc）">✕</button>
+      <div class="panel-body"></div>
+    </aside>
+  </div>
+
+  <input id="folder-input" type="file" webkitdirectory directory multiple hidden>
+
+  <div id="progress" class="progress" hidden>
+    <div class="progress-card">
+      <div class="progress-ghost">👻</div>
+      <div id="progress-title" class="progress-title"></div>
+      <div class="progress-track"><i id="progress-bar"></i></div>
+      <div id="progress-detail" class="progress-detail"></div>
+    </div>
+  </div>
+  <div class="drop-overlay"><div>👻 松手，开始侦查</div></div>
+  <div id="toast" class="toast"></div>
+
+  <script src="js/util.js"></script>
+  <script src="js/sha256.js"></script>
+  <script src="js/analyzer.js"></script>
+  <script src="js/diff.js"></script>
+  <script src="js/demo.js"></script>
+  <script src="js/scanner.js"></script>
+  <script src="js/wall.js"></script>
+  <script src="js/timeline.js"></script>
+  <script src="js/panel.js"></script>
+  <script src="js/report.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
