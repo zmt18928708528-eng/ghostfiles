@@ -1,0 +1,64 @@
+Ghost Files — 90-second demo recording guide
+Target category: Costume Contest
+The video must show the real app working, stay under 3 minutes, and be published
+on YouTube with Public visibility. This script is not a replacement for the video.
+
+Before recording
+- Open https://zmt18928708528-eng.github.io/ghostfiles/ in a browser.
+- Record only the application area; hide notifications and personal content.
+- Use the built-in sample, not personal files. No music is needed.
+- The English lines below can be spoken or used as captions.
+
+00:00–00:12 | The problem and the app
+Screen: app landing page.
+Narration: "Meet Ghost Files, a local file detective. When a folder fills up with
+final versions, copies, and really-final versions, finding the right file becomes
+detective work. Ghost Files turns that mess into a haunted evidence board."
+
+00:12–00:28 | Analyze a sample folder
+Action: click 🎃 看演示案例 (Load demo).
+Screen: evidence board and summary counts.
+Narration: "This built-in case contains 27 files. Ghosts represent six duplicate
+copies across four groups. Red threads connect six possible version chains.
+Exact duplicates use SHA-256 hashes; version relationships are suggestions."
+
+00:28–00:43 | Compare versions
+Action: click a red connection between the first two thesis files.
+Screen: version comparison panel with added and removed lines.
+Narration: "Click a red thread to inspect two versions. The panel compares their
+metadata and shows exactly which text lines were added or removed. This makes
+the relationship useful, rather than just drawing a connection."
+
+00:43–00:55 | Inspect a ghost
+Action: close the panel with ×, then click a ghost above a file.
+Screen: duplicate comparison panel.
+Narration: "Click a ghost to inspect an exact duplicate. The matching content
+hash distinguishes identical copies from files that only have similar names."
+
+00:55–01:08 | Trace history and export
+Action: close the panel, click 🕰️ 时间线, then 📝 导出报告 and HTML 报告.
+Screen: timeline, export menu, and resulting downloaded report if convenient.
+Narration: "The timeline shows how files evolved. Export an HTML report with
+the evidence board, or choose Markdown or JSON for later review."
+
+01:08–01:22 | Development with Kiro
+Screen: public repository, then .kiro/README.md and the steering files.
+Narration: "The initial application was generated using Kiro CLI. It uses plain
+JavaScript, HTML, CSS, and SVG. These project context documents were organized
+after implementation during submission preparation. The repository discloses
+that provenance and Codex's later validation and submission assistance."
+Optional: show an authentic original Kiro CLI conversation if available, after
+checking that no credentials or personal information are visible. Do not stage
+or imply an original workflow that was not actually used.
+
+01:22–01:30 | Close
+Screen: return to the evidence board.
+Narration: "Ghost Files keeps analysis in the browser. Your files are never
+uploaded, changed, or deleted. No account, backend, or runtime AI API is needed."
+
+After recording
+- Watch the whole clip; check that text is readable and the actions are visible.
+- Publish on YouTube with visibility set to Public, not Unlisted or Private.
+- Suggested title: Ghost Files | Local File Detective | Kiroween 2026 Demo
+- Add the public video URL to the Devpost draft's Demo video URL field.
+- Review all information, then personally accept the official rules and submit.
