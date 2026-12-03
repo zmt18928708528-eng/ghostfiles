@@ -1,89 +1,131 @@
-# 👻 Ghost Files｜幽灵文件侦探
+# 👻 Ghost Files
 
-## English quick start
+English | [简体中文](README.zh-CN.md)
 
-Ghost Files turns a messy folder into a haunted detective board. Ghosts identify
-exact duplicates using SHA-256, red threads connect likely file versions, and a
-timeline reveals their history. Inspect text changes or image previews, then
-export an HTML, Markdown, or JSON report. Version links are heuristic suggestions,
-not proof that two files share a history.
+Ghost Files turns a messy folder into a haunted detective board. Drop a folder into
+the browser and, a few seconds later, exact duplicates float as ghosts, likely file
+versions are tied together with red threads, and a timeline shows how each file
+evolved.
 
 - [Open the app](https://zmt18928708528-eng.github.io/ghostfiles/)
 - [Load the built-in demo](https://zmt18928708528-eng.github.io/ghostfiles/?demo)
 - [Watch the public demo video](https://www.youtube.com/watch?v=pBtnesDXPLY)
-  (about two minutes, with English narration and captions).
-- Click **🎃 看演示案例** to load sample files, **🕰️ 时间线** for the timeline,
-  or **📝 导出报告** to export a report. The current interface is in Chinese.
-- No account, server, runtime AI service, or external API is required. File analysis
-  runs in your browser. Selected files are never uploaded, modified, or deleted.
-- To run locally, clone the repository, run `python3 -m http.server 8000`, and open
-  `http://localhost:8000/?demo`. There is no dependency installation or build step.
-- Tests: `./tests/run.sh` on macOS (uses the system JavaScriptCore runtime).
-- License: [MIT](LICENSE).
+  (about two minutes, with English narration and captions)
 
-## 中文介绍
+## What it does
 
-把一个乱糟糟的文件夹拖进浏览器，几秒钟后它会变成一面**线索墙**：
+- **Ghosts 👻** are exact duplicates: files whose size and SHA-256 hash are identical.
+  Each ghost floats above the copy that is suggested to keep.
+- **Red threads 🧵** connect possible versions of the same file (`v1`, `v2`, `final`,
+  `最终版`, `真的最终版_改`, ...), ordered left to right by modification time. They are
+  heuristic suggestions based on names, sizes, and times, not proof that the files
+  share a history. Threads drawn as dashed lines are linked only by similar (not
+  identical) names and are marked as uncertain.
+- **Click a thread** to compare two versions line by line, or **click a ghost** to
+  confirm it is byte-for-byte identical to the original.
+- **Timeline** shows each case on its own time axis: how the versions evolved and
+  when the ghost copies appeared.
+- **Image preview** shows common image formats side by side.
+- **Export a report** as HTML (with a snapshot of the board), Markdown, or JSON.
 
-- **幽灵** 👻：内容完全相同的重复文件（SHA-256 一致），飘在原件上方。
-- **红线** 🧵：同一份文件的不同版本（`v1 / v2 / 最终版 / 真的最终版_改`），按修改时间从左到右串起来。
-- **点击红线**逐行查看差异；**点击幽灵**确认它和原件逐字节相同。
-- **时间线**展示每份文件的版本演变，以及幽灵副本是何时出现的。
-- **导出整理报告**：HTML（含线索墙快照）、Markdown、JSON。
+## Privacy and safety
 
-第一版只做分析和导出报告，**不会修改、移动或删除任何文件**。所有计算都在本地浏览器完成，文件不会上传。
+- All analysis runs locally in your browser. File contents are never uploaded.
+- Ghost Files never modifies, renames, moves, or deletes your files. Reports only
+  contain suggestions.
+- No account, backend, external API, or AI service is needed at runtime.
 
-## 使用
+## Quick start
 
-不需要安装，也没有构建步骤：
+Use the hosted app on [GitHub Pages](https://zmt18928708528-eng.github.io/ghostfiles/),
+or run it locally. There is no dependency installation or build step:
 
 ```sh
-open index.html            # 直接用浏览器打开
-open "index.html?demo"     # 打开后自动载入演示案例
+git clone https://github.com/zmt18928708528-eng/ghostfiles.git
+cd ghostfiles
+python3 -m http.server 8000
+# then open http://localhost:8000/?demo
 ```
 
-然后可以拖入文件夹、点「📂 选择文件夹」，或点「🎃 看演示案例」。
+Opening `index.html` directly from disk also works in most browsers. If your browser
+restricts `file://` pages, use the local server above.
 
-操作方式：拖动卡片可以重新摆放，拖动空白处平移，双指捏合或 ⌘ + 滚轮缩放，双击空白处显示全部。左侧「案件卷宗」点一下就会聚焦到对应案件。
+The interface is currently in Chinese. The main buttons are:
 
-> 如果浏览器限制 `file://` 页面，可以改用本地服务器：`python3 -m http.server 8000`，再访问 <http://localhost:8000>。
-
-## 识别规则
-
-| 关系 | 怎么判断 |
+| Button | Meaning |
 | --- | --- |
-| 完全重复（幽灵） | 先按文件大小分组，只给大小相同的文件计算 SHA-256；哈希一致即为重复。保留顺序：名字里没有副本记号的优先，其次是修改时间更早、目录更浅的那份。 |
-| 疑似版本 | 去掉文件名里的版本记号后比较“主干”，例如 `v2`、`final`、`最终版`、`真的最终版`、`(1)`、`副本`、`copy`、`_2024-03-01`、`1.2.3`、`_2`。同一扩展名家族里（docx/doc、jpg/jpeg 等）主干相同，或拼写相近（相似度 ≥ 80%）的文件，再按 `0.55×名称 + 0.25×大小接近度 + 0.2×时间接近度` 打分，≥ 0.62 才连线。名称只是相近的版本链会标为「疑似」并画成虚线。 |
-| 不会误连 | `IMG_2041` 和 `IMG_2042` 这类只差编号的序列、`第2章 / chapter 2` 这类章节，以及 `截图`、`README`、`index` 这类通用名都不会被串成版本链。 |
+| 🎃 看演示案例 | Load the demo case (a messy graduation-project folder) |
+| 📂 选择文件夹 | Choose a folder (you can also drag a folder onto the page) |
+| 🧷 线索墙 | Evidence board view |
+| 🕰 时间线 | Timeline view |
+| 📝 导出报告 | Export a report (HTML, Markdown, or JSON) |
+| ↺ 换个文件夹 | Start over with another folder |
 
-忽略的系统文件和目录：`.DS_Store`、`Thumbs.db`、`desktop.ini`、`~$` 临时文件、`._*`、`.git`、`node_modules`、`__MACOSX` 等。
+Adding `?demo` to the URL loads the demo automatically.
 
-内容对比支持文本、代码、CSV、SVG（UTF-8 / GB18030 编码）和常见图片。Word、PDF 这类二进制文档目前只比较大小和时间。
+## Controls
 
-## 项目结构
+- Drag a card to move it. Drag empty space to pan; a two-finger scroll also pans.
+- Pinch on a trackpad, or hold ⌘/Ctrl and scroll, to zoom. The ＋ / － / ⤢ buttons
+  zoom in, zoom out, and fit everything.
+- Double-click empty space to fit the whole board.
+- Click a case in the left-hand case list (案件卷宗) to focus on it.
+- Tick 在墙上显示无关文件 to also pin unrelated files on the board.
+- Press Esc to close the details panel.
+
+## Detection rules
+
+| Relationship | How it is decided |
+| --- | --- |
+| Exact duplicate (ghost) | Files are first grouped by size. Only non-empty files that share a size with another file are hashed with SHA-256. Same size and same hash means duplicate. The copy suggested to keep is the one without a copy mark in its name, then the one modified earliest, then the one in the shallowest folder. |
+| Possible version (red thread) | Version marks are stripped from the file name to get its "stem", for example `v2`, `final`, `最终版`, `真的最终版`, `(1)`, `副本`, `copy`, `_2024-03-01`, `1.2.3`, `_2`. Within one extension family (docx/doc, jpg/jpeg, ...), files whose stems are equal or spelled similarly (similarity ≥ 80%) are scored as `0.55 × name + 0.25 × size closeness + 0.2 × time closeness`. A pair is linked only if the score is ≥ 0.62. A chain with any link between only similar names is marked 疑似 (possible), and each such link is drawn dashed. |
+| Never linked | Numbered series such as `IMG_2041` and `IMG_2042`, chapters such as `第2章` or `chapter 2`, and generic names such as `截图`, `README`, or `index`. |
+
+Ignored system files and folders include `.DS_Store`, `Thumbs.db`, `desktop.ini`,
+`~$` temporary files, `._*` files, `.~lock.*` files, `.git`, `.svn`, `.hg`,
+`node_modules`, and `__MACOSX`.
+
+Content comparison supports text, code, CSV, and SVG (UTF-8 or GB18030 encoded) and
+common images. Binary documents such as Word and PDF are compared only by size and
+modification time; their contents are not compared.
+
+For the full pipeline, every constant, and the exact scoring formulas, see
+[How Ghost Files works](docs/how-it-works.md).
+
+## Project structure
 
 ```
-index.html          页面
-css/style.css       样式（夜色侦探 + 软木板主题）
-js/util.js          格式化、文件类型等工具
-js/sha256.js        增量 SHA-256（大文件分块计算，不会整块读入内存）
-js/analyzer.js      重复检测、文件名主干、版本聚类（纯逻辑）
-js/diff.js          Myers 行级差异（纯逻辑）
-js/scanner.js       读取拖入的文件夹、并发哈希、文本解码
-js/wall.js          线索墙（SVG 布局、拖拽、缩放、快照）
-js/timeline.js      时间线视图
-js/panel.js         右侧档案面板：详情、预览、差异
-js/report.js        HTML / Markdown / JSON 报告
-js/demo.js          演示数据：一个乱糟糟的毕业设计文件夹
-js/app.js           页面流程
-tests/              测试（用 macOS 自带的 JavaScriptCore 运行，不需要 Node）
+index.html          Page markup; loads the scripts in dependency order
+css/style.css       Styles (night detective and cork board theme)
+js/util.js          Formatting, file type tables, HTML escaping
+js/sha256.js        Incremental SHA-256 (hashes large files in chunks)
+js/analyzer.js      Duplicate detection, file name stems, version grouping (pure logic)
+js/diff.js          Myers line diff (pure logic)
+js/demo.js          Demo data: a messy graduation-project folder
+js/scanner.js       Reads dropped or selected folders, hashes in parallel, decodes text
+js/wall.js          Evidence board (SVG layout, dragging, zooming, snapshot)
+js/timeline.js      Timeline view
+js/panel.js         Right-hand details panel: file info, preview, diff
+js/report.js        HTML / Markdown / JSON reports
+js/app.js           Page flow and event wiring
+docs/               How it works (English and Chinese)
+tests/              Tests (run with JavaScriptCore; no Node required)
 ```
 
-## 测试
+## Tests
 
 ```sh
 ./tests/run.sh
 ```
 
-- `tests/run.js`：测试 SHA-256 标准向量和分块计算、文件名主干规则、演示数据的端到端分析结果、Myers 差异（含 200 组随机用例的还原校验），以及报告内容和转义。
-- `tests/ui-smoke.js`：在一个极简 DOM 替身上渲染线索墙、时间线和档案面板，并模拟点击和拖拽。
+The script uses the JavaScriptCore runtime that ships with macOS.
+
+- `tests/run.js` checks SHA-256 test vectors and chunked hashing, file name stem
+  rules, the end-to-end analysis of the demo data, the Myers diff (including 200
+  random cases that must reconstruct both inputs), and report contents and escaping.
+- `tests/ui-smoke.js` renders the board, timeline, and details panel on a minimal
+  DOM stand-in (`tests/dom-shim.js`) and simulates clicks and drags.
+
+## License
+
+[MIT](LICENSE)
