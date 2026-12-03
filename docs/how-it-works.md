@@ -267,9 +267,10 @@ For each connected component with at least 2 files:
 - an **edge** is created between each pair of consecutive members, with its own
   `scorePair` result (`score`, `nameScore`, `sizeScore`, `timeScore`),
 - an edge is **fuzzy** when its `nameScore < 1`, and each fuzzy edge is drawn
-  as a dashed thread on the board and the timeline; the group is fuzzy (labelled
-  疑似 in the case list, board zone, and reports) if any edge is fuzzy, while its
-  exact-name edges stay solid,
+  as a dashed thread on the board and the timeline, with its board label reading
+  `疑似 N%` instead of `相似 N%`; the group is fuzzy (labelled 疑似 in the case
+  list, board zone, and reports) if any edge is fuzzy, while its exact-name edges
+  stay solid,
 - the last member is the **latest** version (`latestId`), suggested to keep,
 - the title is the most common `base + '.' + ext` among the members,
 - `start` and `end` are the first and last modification times.

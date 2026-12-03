@@ -17,7 +17,7 @@ Devpost copy. No original Kiro conversation or credentials are included here.
 Later on 2026-12-03, also after the initial implementation, the README was split
 into an English `README.md` and a Chinese `README.zh-CN.md`, and the logic
 walkthroughs `docs/how-it-works.md` and `docs/how-it-works.zh-CN.md` were added
-with AI assistance. They were written by reading the current source code and do
+with the assistance of Kiro Agent. They were written by reading the current source code and do
 not change the application's behavior.
 
 ## Context files
