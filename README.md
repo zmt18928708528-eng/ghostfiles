@@ -10,6 +10,8 @@ not proof that two files share a history.
 
 - [Open the app](https://zmt18928708528-eng.github.io/ghostfiles/)
 - [Load the built-in demo](https://zmt18928708528-eng.github.io/ghostfiles/?demo)
+- [Watch the public demo video](https://www.youtube.com/watch?v=pBtnesDXPLY)
+  (about two minutes, with English narration and captions).
 - Click **🎃 看演示案例** to load sample files, **🕰️ 时间线** for the timeline,
   or **📝 导出报告** to export a report. The current interface is in Chinese.
 - No account, server, runtime AI service, or external API is required. File analysis
